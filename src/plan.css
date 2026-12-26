@@ -1,0 +1,130 @@
+/* The PDF pages. src/pdf.js redraws these as vectors and knows only: solid backgrounds, borders,
+   border-radius, overflow clipping, text, images and links. No gradients, shadows, opacity or ::before. */
+.page{--ink:#171a20;--mute:#5b626e;--line:#dce0e6;
+  width:794px;height:1123px;background:#fff;color:var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column;
+  font:400 16px/1.65 VZ,sans-serif;direction:rtl;text-align:right;text-rendering:geometricPrecision;font-kerning:normal}
+.page *{box-sizing:border-box;margin:0;padding:0}
+.page b,.page h1,.page h2,.page h3{font-weight:700}
+.page a{color:var(--a-text);text-decoration:none}
+
+/* First page header */
+.band{height:322px;flex:none;background:var(--a);color:var(--on);position:relative;overflow:hidden;padding:36px 48px 0 0}
+.plate{position:absolute;left:-26px;top:-43px;width:408px;height:408px;border-radius:50%;background:var(--plate);display:grid;place-items:center}
+.plate .rim{width:368px;height:368px;border-radius:50%;border:3px solid var(--ring);display:grid;place-items:center}
+.plate .hub{width:272px;height:272px;border-radius:50%;background:var(--hub);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:4px}
+.plate .cap{font-size:16px;line-height:1.5;color:var(--on-dim)}
+.plate .big{font-size:76px;line-height:1.16;font-weight:900}
+.plate .big.mid{font-size:52px;line-height:1.4}
+.plate .big.small{font-size:32px;line-height:1.7}
+.band .coach{display:flex;align-items:center;gap:14px;height:60px;width:340px}
+.band .coach img{width:60px;height:60px;border-radius:12px;display:block;flex:none}
+.band .coach b{display:block;font-size:19px;line-height:1.5}
+.band .coach span{display:block;font-size:14px;line-height:1.5;color:var(--on-dim)}
+.band .client{position:absolute;right:48px;bottom:32px;width:340px}
+.band .kind{font-size:16px;color:var(--on-dim);line-height:1.6}
+.band h1{font-weight:900;font-size:50px;line-height:1.3}
+.band h1.mid{font-size:38px}
+.band h1.small{font-size:28px;line-height:1.4}
+.band .goal{font-size:18px;font-weight:700;line-height:1.55;margin-top:4px}
+.band .when{font-size:15px;line-height:1.6;color:var(--on-dim);margin-top:2px}
+
+/* Header of the other pages */
+.run{flex:none;margin:0 48px;height:56px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.run b{color:var(--ink);font-size:15px}
+/* White and full width, so it also covers the hairline some PDF viewers leave where the plate is cropped. */
+.body{flex:1;min-height:0;padding:24px 48px 0;background:#fff}
+.body.first{padding-top:0}
+.body>*{margin-top:28px}
+.body.first>*{margin-top:24px}
+.body.start{padding-top:26px}
+.body>.lead+*{margin-top:16px}
+.body>:first-child{margin-top:0}
+.foot{flex:none;margin:12px 48px 0;height:54px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mute)}
+.foot div{display:flex;gap:20px;align-items:center}
+.foot b{color:var(--ink)}
+.foot a{color:var(--ink)}
+
+/* First page content */
+.facts{display:flex;padding:17px 0;border-bottom:1px solid var(--line)}
+.facts div{flex:1;padding-right:18px;border-right:1px solid var(--line)}
+.facts div:first-child{padding-right:0;border-right:0}
+.facts span{display:block;font-size:14px;line-height:1.5;color:var(--mute)}
+.facts b{display:block;font-size:19px;line-height:1.5}
+.macros{background:var(--soft);border-radius:12px;padding:17px 24px 16px}
+.body.first>.facts+.macros{margin-top:20px}
+.page h3{font-size:18px;line-height:1.5}
+.bar{display:flex;gap:4px;height:16px;margin:9px 0 11px}
+.bar i{display:block;height:16px;border-radius:4px}
+.c1{background:var(--a)}.c2{background:var(--m2)}.c3{background:var(--m3)}
+.mcols{display:flex}
+.mcols>div{flex:1}
+.mcols .k{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.5}
+.mcols .k i{width:12px;height:12px;border-radius:3px;display:block}
+.mcols .v{font-size:36px;font-weight:900;line-height:1.35}
+.mcols .v small{font-size:16px;font-weight:400}
+.mcols .s{font-size:14px;color:var(--mute);line-height:1.4}
+.two{display:grid;grid-template-columns:1.32fr 1fr;gap:36px}
+.two>:only-child{grid-column:1/-1}
+.list{margin-top:8px}
+.list>div{display:flex;align-items:center;min-height:33px;padding:3px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.list>div:last-child{border-bottom:0}
+.week .d{width:92px;flex:none;color:var(--mute)}
+.week .on .d{color:var(--a-text);font-weight:700}
+.week .on .w{font-weight:700}
+.week .w{color:var(--mute)}
+.week .on .w{color:var(--ink)}
+.habits .d{width:68px;flex:none;color:var(--mute)}
+.habits .w{font-weight:700}
+.say{font-size:16px;line-height:1.8;margin-top:4px}
+.sign{font-weight:700;margin-top:2px}
+
+/* Section titles */
+.lead{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.lead h2{flex:none;font-size:34px;font-weight:900;line-height:1.35}
+.lead p{font-size:16px;color:var(--mute);line-height:1.6}
+
+/* Training */
+.dayhead{display:flex;align-items:stretch;background:var(--soft2);border-radius:8px;overflow:hidden;min-height:44px}
+.dayhead .tag{background:var(--a);color:var(--on);font-weight:700;font-size:17px;padding:0 18px;display:flex;align-items:center;min-width:104px;justify-content:center}
+.dayhead .t{flex:1;font-weight:700;font-size:18px;line-height:1.45;padding:8px 16px;display:flex;align-items:center}
+.dayhead .n{font-size:14px;padding:0 16px;display:flex;align-items:center;color:var(--mute);flex:none}
+.aux{display:flex;font-size:15px;line-height:1.55;padding:7px 0}
+.aux b{width:104px;flex:none}
+.aux.top{border-bottom:1px solid var(--line)}
+.ex{display:grid;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;min-height:39px}
+.ex.last{border-bottom:0}
+.ex.cols{min-height:0;padding:4px 0 3px;font-size:13.5px;color:var(--mute);line-height:1.5}
+.ex .c{text-align:center;padding:0 4px}
+.ex .i{color:var(--mute);font-size:15px}
+.ex .x{font-weight:700;font-size:17px;line-height:1.5}
+.ex .o{font-size:14px;color:var(--mute);line-height:1.55;padding-left:14px}
+.ex .vid{display:inline-block;font-size:13.5px;line-height:1.35;border-bottom:1px solid var(--a-text);margin-top:3px}
+.ex .q{font-weight:700;font-size:17px;line-height:1.4}
+.ex .q.long{font-size:15px}
+
+/* Food */
+.meal{display:grid;grid-template-columns:148px 1fr;border-top:1px solid var(--line);padding:13px 0}
+.body>.meal{margin-top:0}
+.body>.meal.head{border-top:0;padding:0 0 6px;font-size:13.5px;color:var(--mute)}
+.body>.lead+.meal{margin-top:14px}
+.meal .name{font-weight:700;font-size:19px;line-height:1.45}
+.meal .m{font-size:14px;color:var(--mute);line-height:1.6}
+.food{display:grid;grid-template-columns:1.1fr 1.1fr 1.3fr;column-gap:14px;padding:4px 0;line-height:1.55}
+.food .f{font-weight:700}
+.food .s{color:var(--mute)}
+.meal.head .food{padding:0}
+
+/* Supplements, notes, tracking */
+.supp{display:grid;grid-template-columns:1.1fr .8fr 1.4fr;column-gap:14px;border-top:1px solid var(--line);padding:9px 0;line-height:1.6}
+.supp.cols{border-top:0;font-size:13.5px;color:var(--mute);padding:6px 0 5px}
+.supp .f{font-weight:700}
+.tip{display:grid;grid-template-columns:22px 1fr;line-height:1.75}
+.body>.tip{margin-top:9px}
+.body>.lead+.tip{margin-top:14px}
+.tip i{width:8px;height:8px;border-radius:50%;background:var(--a);display:block;margin-top:10px}
+.track .tr{display:grid;grid-template-columns:.7fr 1.7fr .9fr .9fr 1.5fr 1.8fr;border:1px solid var(--line);border-top:0}
+.track .tr>div{min-height:36px;display:flex;align-items:center;justify-content:center;text-align:center;border-right:1px solid var(--line);font-size:14px;line-height:1.4;padding:4px 6px}
+.track .tr>div:first-child{border-right:0;font-weight:700}
+.track .tr.cols{background:var(--soft2);border-top:1px solid var(--line);margin-top:10px}
+.track .tr.cols>div{font-weight:700;font-size:13.5px}
+.legal{font-size:13px;line-height:1.75;color:var(--mute)}
